@@ -1,24 +1,25 @@
 [gd_scene format=3 uid="uid://ctg4q4okytquq"]
 
-[ext_resource type="Texture2D" uid="uid://ce8wx2en66jvs" path="res://icon.svg" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://cqjx8qm6mkkqp" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://4lieotyl24qk" path="res://assets/player.png" id="2_g2els"]
+[ext_resource type="AudioStream" uid="uid://c3fbwcd4wmmkn" path="res://assets/jump.wav" id="3_qhqgy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
-size = Vector2(112, 112)
+size = Vector2(40, 40)
 
-[node name="Node2D" type="Node2D" unique_id=303977681]
-
-[node name="Player" type="CharacterBody2D" parent="." unique_id=329362851]
-motion_mode = 1
+[node name="Player" type="CharacterBody2D" unique_id=976359023]
 script = ExtResource("1_g2els")
 
-[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=913238784]
-texture = ExtResource("1_3vyb7")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=913238784]
+texture = ExtResource("2_g2els")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1217238245]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1217238245]
 shape = SubResource("RectangleShape2D_g2els")
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1501707420]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1501707420]
 offset = Vector2(300, 0)
 limit_top = 0
 limit_bottom = 640
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=303729512]
+stream = ExtResource("3_qhqgy")

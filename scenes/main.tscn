@@ -1,8 +1,122 @@
-[gd_scene format=3 uid="uid://b6a872ogf1xla"]
+[gd_scene format=4 uid="uid://b6a872ogf1xla"]
 
 [ext_resource type="PackedScene" uid="uid://ctg4q4okytquq" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://cc6fi8nvt42vu" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="Texture2D" uid="uid://ce8wx2en66jvs" path="res://icon.svg" id="2_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://dnhld4x3gtw11" path="res://assets/background.png" id="2_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://dowlom7fdmo34" path="res://assets/tileset.png" id="3_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://dmnjilsl7h6xi" path="res://assets/snow.png" id="5_tefeu"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0wfyh"]
+texture = ExtResource("2_jyhfs")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tbgi4"]
+texture = ExtResource("3_jyhfs")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_o5qli"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_0wfyh")
+sources/1 = SubResource("TileSetAtlasSource_tbgi4")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]
+size = Vector2(3000, 64)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tefeu"]
+font_size = 48
+outline_size = 4
+outline_color = Color(0.54015625, 0.8752315, 1, 1)
+shadow_size = 8
+shadow_color = Color(0, 0, 0, 0.5019608)
 
 [node name="Main" type="Node" unique_id=567838183]
+script = ExtResource("1_sugp2")
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=316258669]
+scroll_scale = Vector2(0.3, 0.3)
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=1171039820]
+texture = ExtResource("2_tbgi4")
+centered = false
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=2095987976]
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=1179137048]
+tile_map_data = PackedByteArray("AAASAAkAAQABAAEAAAARAAkAAQABAAEAAAAQAAkAAQAAAAEAAAAPAAkAAQABAAEAAAAOAAkAAQAAAAEAAAANAAkAAQABAAEAAAAMAAkAAQABAAEAAAALAAkAAQABAAEAAAAKAAkAAQABAAEAAAAJAAkAAQABAAEAAAAIAAkAAQAAAAEAAAAHAAkAAQABAAEAAAAGAAkAAQABAAEAAAAFAAkAAQAAAAEAAAAEAAkAAQABAAEAAAADAAkAAQABAAEAAAACAAkAAQABAAEAAAABAAkAAQABAAEAAAAAAAkAAQABAAEAAAAAAAAAAQABAAAAAAABAAAAAQABAAAAAAACAAAAAQAAAAAAAAADAAAAAQABAAAAAAAEAAAAAQABAAAAAAAFAAAAAQABAAAAAAAGAAAAAQABAAAAAAAHAAAAAQABAAAAAAAIAAAAAQABAAAAAAAJAAAAAQABAAAAAAAKAAAAAQAAAAAAAAALAAAAAQABAAAAAAAMAAAAAQABAAAAAAANAAAAAQABAAAAAAAOAAAAAQABAAAAAAAPAAAAAQABAAAAAAAQAAAAAQABAAAAAAARAAAAAQABAAAAAAASAAAAAQABAAAAAAA=")
+tile_set = SubResource("TileSet_o5qli")
+
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=1244618862]
+scroll_scale = Vector2(0.3, 0.3)
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Parallax2D3" unique_id=345528000]
+self_modulate = Color(1, 1, 1, 0.5019608)
+position = Vector2(576, 0)
+amount = 64
+texture = ExtResource("5_tefeu")
+lifetime = 1.5
+preprocess = 1.0
+explosiveness = 0.1
+randomness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(576, 1)
+angular_velocity_min = -0.1
+angular_velocity_max = 0.1
+orbit_velocity_min = -0.05
+orbit_velocity_max = 0.05
+angle_max = 180.0
 
 [node name="Player" parent="." unique_id=303977681 instance=ExtResource("1_o5qli")]
 position = Vector2(0, 320)
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=1300530574]
+
+[node name="Ceiling" type="CollisionShape2D" parent="Borders" unique_id=14572724]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_sugp2")
+
+[node name="Floor" type="CollisionShape2D" parent="Borders" unique_id=1898922787]
+position = Vector2(0, 608)
+shape = SubResource("RectangleShape2D_sugp2")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=328156418]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=1192550659]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 70.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+text = "0"
+label_settings = SubResource("LabelSettings_tefeu")
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="UI" unique_id=1197151071]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "Press Space to Jump!"
+horizontal_alignment = 1
+vertical_alignment = 1
