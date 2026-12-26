@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dnhld4x3gtw11" path="res://assets/background.png" id="2_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://dowlom7fdmo34" path="res://assets/tileset.png" id="3_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://dmnjilsl7h6xi" path="res://assets/snow.png" id="5_tefeu"]
+[ext_resource type="AudioStream" uid="uid://dmsruxcfqxb6l" path="res://assets/song.wav" id="7_o6xl0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0wfyh"]
 texture = ExtResource("2_jyhfs")
@@ -41,6 +42,10 @@ outline_size = 4
 outline_color = Color(0.54015625, 0.8752315, 1, 1)
 shadow_size = 8
 shadow_color = Color(0, 0, 0, 0.5019608)
+
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_rvfi0"]
+stream_count = 1
+stream_0 = ExtResource("7_o6xl0")
 
 [node name="Main" type="Node" unique_id=567838183]
 script = ExtResource("1_sugp2")
@@ -120,3 +125,8 @@ theme_override_font_sizes/font_size = 32
 text = "Press Space to Jump!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=966117278]
+stream = SubResource("AudioStreamPlaylist_rvfi0")
+volume_db = -4.0
+autoplay = true
